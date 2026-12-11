@@ -1,0 +1,28 @@
+# Copy to config/machine.yaml and fill in your measurements.
+# Coordinates: origin = LEFT motor pulley contact point. x to the right, y DOWN. Units mm.
+
+serial:
+  port: /dev/ttyACM0        # /dev/ttyUSB0 for CH340 clone boards
+  baud: 115200
+
+geometry:
+  motor_spacing_mm: 1000    # horizontal distance between the two pulley contact points
+  home:                     # where you park the pen before each session (tape mark)
+    x_mm: 500               # usually motor_spacing / 2
+    y_mm: 600               # distance below the motor line
+
+drawing_area:               # the Pi refuses to move outside this box
+  x_min_mm: 200
+  x_max_mm: 800
+  y_min_mm: 350
+  y_max_mm: 1050
+
+motion:
+  draw_feed_mm_min: 2000    # pen down
+  travel_feed_mm_min: 3000  # pen up
+  segment_mm: 1.0           # straight lines are split into pieces this long (belt motion is not linear)
+
+pen:
+  up_cmd: "M5"
+  down_cmd: "M3 S255"       # lower S if the pen presses too hard
+  settle_ms: 250            # pause after each pen move (G4)

@@ -1,0 +1,40 @@
+; GRBL 1.1h settings for plotterbot (hanging plotter, kinematics on the Pi)
+; Axis X = LEFT belt length (mm), axis Y = RIGHT belt length (mm). Z unused.
+; Send each line on its own and wait for "ok". Lines starting with ';' are comments, don't send them.
+
+; --- steps/mm ---
+; GT2 belt, 20-tooth pulley, 200 step/rev motor, 1/16 microstep:
+;   200 * 16 / (20 teeth * 2 mm pitch) = 80 steps/mm
+; For a string spool use: 200 * 16 / (pi * spool_diameter_mm)
+$100=80
+$101=80
+$102=80
+
+; --- speed / acceleration (start conservative, tune later) ---
+$110=3000      ; X max rate mm/min (50 mm/s)
+$111=3000      ; Y max rate mm/min
+$112=500
+$120=150       ; X accel mm/s^2
+$121=150       ; Y accel mm/s^2
+$122=50
+
+; --- direction ---
+; Positive must mean "belt gets longer". Flip with $3: 1 = invert X, 2 = invert Y, 3 = both.
+$3=0
+
+; --- motors ---
+$1=255         ; keep motors energised when idle, otherwise the gondola drops
+
+; --- no switches, no homing, no soft limits (the Pi enforces the drawing area) ---
+$20=0
+$21=0
+$22=0
+
+; --- servo pen lift ---
+$30=255        ; M3 S255 = full pen-down travel
+$31=0
+$32=0          ; laser mode OFF, required for servo control
+
+; --- reporting ---
+$10=1          ; report machine position (belt lengths) in status
+$13=0          ; mm
