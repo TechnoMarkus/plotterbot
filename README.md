@@ -19,7 +19,7 @@ belt lengths. All geometry lives on the Pi, so changing the machine never needs 
 
 | Step | What | State |
 |---|---|---|
-| 1 | Firmware, wiring, calibration | docs in this repo |
+| 1 | Firmware, wiring, calibration | docs + PlatformIO project, untested on hardware |
 | 2 | Pi controller (kinematics, streaming, CLI) | not started |
 | 3 | Web sketch interface | not started |
 | 4 | AI prompt pipeline | not started |

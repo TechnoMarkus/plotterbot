@@ -7,7 +7,25 @@ change from stock GRBL is in `spindle_control.c` / `cpu_map.h`: the spindle PWM 
 
 Checked 2026-12-11: last commit 2021-12-29 (GRBL itself has not changed since 2019).
 
-## Option A: Arduino IDE (desktop PC)
+## Option A: VS Code + PlatformIO (recommended)
+
+`firmware/platformio.ini` builds the fork as a plain AVR project (no Arduino framework).
+
+```bash
+cd plotterbot/firmware
+git clone https://github.com/vankesteren/grbl-servo   # tested against commit 478583c
+```
+
+(`firmware/grbl-servo/` is git-ignored, so it stays out of this repo.)
+
+1. In VS Code, open the **`firmware/`** folder as the PlatformIO project (File > Open Folder).
+2. PlatformIO: Build, then Upload (env `uno`).
+3. PlatformIO: Serial Monitor (115200). You should see `Grbl 1.1h ['$' for help]`.
+
+To change the servo range, edit `firmware/grbl-servo/grbl/spindle_control.c` (see below). If you
+want that edit version-controlled, fork grbl-servo and clone your fork instead.
+
+## Option B: Arduino IDE (desktop PC)
 
 1. Download the fork as a ZIP (Code > Download ZIP) and unzip it.
 2. Arduino IDE > Sketch > Include Library > Add .ZIP Library... and pick the **`grbl` folder**
@@ -17,7 +35,7 @@ Checked 2026-12-11: last commit 2021-12-29 (GRBL itself has not changed since 20
 4. Board: Arduino Uno. Port: the Uno's port. Click Upload.
 5. Open Serial Monitor at **115200 baud**, line ending "Newline". You should see `Grbl 1.1h ['$' for help]`.
 
-## Option B: from the Pi (no desktop needed)
+## Option C: from the Pi (no desktop needed)
 
 ```bash
 sudo apt install arduino-cli   # or install from arduino.github.io/arduino-cli

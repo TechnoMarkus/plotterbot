@@ -3,7 +3,7 @@
 ; Send each line on its own and wait for "ok". Lines starting with ';' are comments, don't send them.
 
 ; --- steps/mm ---
-; GT2 belt, 20-tooth pulley, 200 step/rev motor, 1/16 microstep:
+; GT2 belt, 20-tooth pulley (confirmed), 200 step/rev motor, 1/16 microstep:
 ;   200 * 16 / (20 teeth * 2 mm pitch) = 80 steps/mm
 ; For a string spool use: 200 * 16 / (pi * spool_diameter_mm)
 $100=80
